@@ -9,30 +9,41 @@
 
 // ─── Testing ───
 export function lowercaseHello(name: string) {
-  return;
+  const normalized = name.toLowerCase().trim();
+	return normalized ? `hello ${normalized}` : `hello`;
 }
 // ─── Easy ───
 
 /** Sum an array of numbers. */
 export function sum(numbers: number[]): number {
-  return 0;
+	return numbers.reduce((accum, currentValue) => (accum += currentValue), 0);
 }
 
 /** Remove duplicates, keep first occurrence order (use strict equality). */
 export function unique<T>(items: T[]): T[] {
-  return [];
+  const sanitized = new Set(items);
+	return [...sanitized];
 }
 
 /** Split into elements that satisfy `pred` vs those that do not (original relative order preserved in each bucket). */
 export function partition<T>(arr: T[], pred: (value: T) => boolean): { pass: T[]; fail: T[] } {
-  return { pass: [], fail: [] };
+	const partitionObj: { pass: T[]; fail: T[] } = { pass: [], fail: [] };
+	for (let item of arr) {
+		if (pred(item)) {
+			partitionObj.pass.push(item);
+		} else {
+			partitionObj.fail.push(item);
+		}
+	}
+	return partitionObj;
 }
 
 export type User = { id: string; name: string };
 
 /** Return the user’s `name` for `id`, or `null` if not found. */
 export function findNameById(users: User[], id: string): string | null {
-  return null;
+  const user = users.find((user) => user.id === id);
+	return user ? user.name : null;
 }
 
 // ─── Medium ───
@@ -42,19 +53,34 @@ export function findNameById(users: User[], id: string): string | null {
  * Compare the remainder (case-sensitive OK; tests use consistent casing).
  */
 export function sortTitlesIgnoringArticles(titles: string[]): string[] {
-  return [];
+	const stripArticle = (title: string) => title.replace(/^(the|a|an)\s+/i, '');
+
+	return [...titles].sort((a, b) =>
+		stripArticle(a).localeCompare(stripArticle(b)),
+	);
 }
 
 /** Split `arr` into consecutive chunks of length `size` (last chunk may be shorter). Assume `size > 0`. */
 export function chunk<T>(arr: T[], size: number): T[][] {
-  return [];
+  const result = [];
+
+	for (let [idx] of arr.entries()) {
+		if (idx % size === 0) {
+			result.push(arr.slice(idx, idx + size));
+		}
+	}
+
+	return result;
 }
 
 // ─── Harder ───
 
 /** Cumulative sum at each step. */
 export function runningTotal(values: number[]): number[] {
-  return [];
+  console.log('What is values', values);
+	return values.reduce((accum, value) => {
+		return (accum += value);
+	}, 0);
 }
 
 export type ScoreRow = { studentId: string; subject: string; score: number };
